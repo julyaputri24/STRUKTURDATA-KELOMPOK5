@@ -1,0 +1,90 @@
+#include <iosteam>
+#include <iomanip>
+#include <string>
+using namespace std;
+
+struct Barang {
+    int kode;
+    string nama;
+    int jumlah;
+    int tahun;
+};
+
+const int KAPASITAS = 20;
+const int KAP_STACK = 3;
+
+Barang dataBarang[KAPASITAS];
+int jumlahData = 8;          // jumlah data aktif
+bool sudahUrut = false;      // penanda data sudah diurutkan
+
+// Stack (array statis, top awal = -1), menyimpan seluruh record
+Barang stackBarang[KAP_STACK];
+int topStack = -1;
+
+void isiDataAwal() {
+    Barang awal[8] = {
+        {4410, "Kardus Besar",   150, 2024},
+        {4402, "Lakban Coklat",  300, 2025},
+        {4417, "Plastik Wrap",    90, 2023},
+        {4405, "Palet Kayu",      40, 2024},
+        {4421, "Tali Rafia",     220, 2025},
+        {4408, "Stiker Fragile", 500, 2023},
+        {4413, "Bubble Wrap",     75, 2024},
+        {4400, "Kardus Kecil",   260, 2025}
+    };
+    for (int i = 0; i < 8; i++) dataBarang[i] = awal[i];
+}
+
+void tampilkanData() {
+    cout << "\n" << left
+         << setw(5)  << "No"
+         << setw(8)  << "Kode"
+         << setw(20) << "Nama Barang"
+         << setw(10) << "Jumlah"
+         << setw(12) << "Tahun Masuk" << endl;
+    cout << string(55, '-') << endl;
+    for (int i = 0; i < jumlahData; i++) {
+        cout << left
+             << setw(5)  << i + 1
+             << setw(8)  << dataBarang[i].kode
+             << setw(20) << dataBarang[i].nama
+             << setw(10) << dataBarang[i].jumlah
+             << setw(12) << dataBarang[i].tahun << endl;
+    }
+    cout << string(55, '-') << endl;
+}
+
+// Pencarian linear pada array utama, mengembalikan indeks atau -1
+int cariLinear(int kode) {
+    for (int i = 0; i < jumlahData; i++) {
+        if (dataBarang[i].kode == kode) return i;
+    }
+    return -1;
+}
+
+void tambahdata() {
+    if (jumlahData >= KAPASITAS) {
+        cout << "Array penuh, data tidak dapat ditambah." << endl;
+        return;
+    }
+    Barang b;
+    cout << "Kode barang   : ";
+    cin >> b.kode;
+    if (cariLinear(b.kode) != -1) {
+        cout << "Kode sudah ada, data tidak ditambahkan." << endl;
+        return;
+    }
+    cout << "Nama barang   : ";
+    cin.ignore(1000, '\n');
+    getline(cin, b.nama);
+    cout << "Jumlah        : ";
+    cin >> b.jumlah;
+    cout << "Tahun masuk   : ";
+    cin >> b.tahun;
+
+    dataBarang[jumlahData] = b;
+    jumlahData++;
+    sudahUrut = false;       // urutan berubah, harus diurutkan ulang
+    cout << "Data berhasil ditambahkan." << endl;
+}
+
