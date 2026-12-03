@@ -87,4 +87,66 @@ void tambahdata() {
     sudahUrut = false;       // urutan berubah, harus diurutkan ulang
     cout << "Data berhasil ditambahkan." << endl;
 }
+void selectionSortKode() {
+    for (int i = 0; i < jumlahData - 1; i++) {
+        int minIdx = i;
+        for (int j = i + 1; j < jumlahData; j++) {
+            if (dataBarang[j].kode < dataBarang[minIdx].kode) minIdx = j;
+        }
+        if (minIdx != i) {
+            Barang temp = dataBarang[i];
+            dataBarang[i] = dataBarang[minIdx];
+            dataBarang[minIdx] = temp;
+        }
+    }
+    sudahUrut = true;
+}
 
+// Binary search iteratif, mid = (kiri + kanan) / 2
+int binarySearchKode(int kodeCari) {
+    int kiri = 0, kanan = jumlahData - 1;
+    while (kiri <= kanan) {
+        int mid = (kiri + kanan) / 2;
+        if (dataBarang[mid].kode == kodeCari) return mid;
+        else if (dataBarang[mid].kode < kodeCari) kiri = mid + 1;
+        else kanan = mid - 1;
+    }
+    return -1;
+}
+
+void submenuSortingSearching() {
+    int pilih;
+    do {
+        cout << "\n--- SORTING DAN SEARCHING ---" << endl;
+        cout << "1. Urutkan data (Selection Sort)" << endl;
+        cout << "2. Cari data berdasarkan Kode (Binary Search)" << endl;
+        cout << "0. Kembali" << endl;
+        cout << "Pilih: ";
+        cin >> pilih;
+
+        if (pilih == 1) {
+            selectionSortKode();
+            cout << "\nData setelah diurutkan berdasarkan kode:" << endl;
+            tampilkanData();
+        } else if (pilih == 2) {
+            if (!sudahUrut) {
+                cout << "Data belum diurutkan" << endl;
+            } else {
+                int kode;
+                cout << "Masukkan kode barang: ";
+                cin >> kode;
+                int idx = binarySearchKode(kode);
+                if (idx == -1) {
+                    cout << "Kode barang tidak ditemukan" << endl;
+                } else {
+                    cout << "Indeks      : " << idx << endl;
+                    cout << "Nama        : " << dataBarang[idx].nama << endl;
+                    cout << "Jumlah      : " << dataBarang[idx].jumlah << endl;
+                    cout << "Tahun masuk : " << dataBarang[idx].tahun << endl;
+                }
+            }
+        } else if (pilih != 0) {
+            cout << "Pilihan tidak valid." << endl;
+        }
+    } while (pilih != 0);
+}
