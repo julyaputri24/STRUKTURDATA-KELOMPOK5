@@ -184,3 +184,76 @@ void peek() {
     cout << "Data di posisi top: " << stackBarang[topStack].kode
          << " - " << stackBarang[topStack].nama << endl;
 }
+void tampilkanStack() {
+    if (topStack == -1) {
+        cout << "Stack kosong" << endl;
+        return;
+    }
+    cout << "Isi stack (top ke bottom):" << endl;
+    for (int i = topStack; i >= 0; i--) {
+        cout << "  " << stackBarang[i].kode << " - " << stackBarang[i].nama
+             << " | Jumlah: " << stackBarang[i].jumlah
+             << " | Tahun: " << stackBarang[i].tahun;
+        if (i == topStack) cout << "  <- top";
+        cout << endl;
+    }
+}
+
+void submenuStack() {
+    int pilih;
+    do {
+        cout << "\n--- STACK ---" << endl;
+        cout << "1. Push (input Kode)" << endl;
+        cout << "2. Pop" << endl;
+        cout << "3. Peek" << endl;
+        cout << "4. Tampilkan stack" << endl;
+        cout << "0. Kembali" << endl;
+        cout << "Pilih: ";
+        cin >> pilih;
+
+        if (pilih == 1) {
+            int kode;
+            cout << "Masukkan kode: ";
+            cin >> kode;
+            push(kode);
+        } else if (pilih == 2) {
+            pop();
+        } else if (pilih == 3) {
+            peek();
+        } else if (pilih == 4) {
+            tampilkanStack();
+        } else if (pilih != 0) {
+            cout << "Pilihan tidak valid." << endl;
+        }
+    } while (pilih != 0);
+}
+
+int main() {
+    isiDataAwal();
+
+    cout << "Data awal:";
+    tampilkanData();
+
+    int pilih;
+    do {
+        cout << "\n===== MENU DATA BARANG GUDANG =====" << endl;
+        cout << "1. Tampilkan data" << endl;
+        cout << "2. Sorting dan Searching" << endl;
+        cout << "3. Stack" << endl;
+        cout << "4. Tambah Data" << endl;
+        cout << "0. Keluar" << endl;
+        cout << "Pilih menu: ";
+        cin >> pilih;
+
+        switch (pilih) {
+            case 1: tampilkanData(); break;
+            case 2: submenuSortingSearching(); break;
+            case 3: submenuStack(); break;
+            case 4: tambahdata(); break;
+            case 0: cout << "Program selesai" << endl; break;
+            default: cout << "Pilihan tidak valid." << endl;
+        }
+    } while (pilih != 0);
+
+    return 0;
+}
