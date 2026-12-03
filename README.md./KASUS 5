@@ -150,3 +150,37 @@ void submenuSortingSearching() {
         }
     } while (pilih != 0);
 }
+void push(int kode) {
+    int idx = cariLinear(kode);          // ambil record dari array utama
+    if (idx == -1) {
+        cout << "Data tidak ditemukan." << endl;
+        return;
+    }
+    if (topStack == KAP_STACK - 1) {     // cegah overflow
+        cout << "Stack penuh" << endl;
+        return;
+    }
+    topStack++;
+    stackBarang[topStack] = dataBarang[idx];
+    cout << "Push berhasil: " << stackBarang[topStack].kode
+         << " - " << stackBarang[topStack].nama << endl;
+}
+
+void pop() {
+    if (topStack == -1) {                // cegah underflow
+        cout << "Stack kosong" << endl;
+        return;
+    }
+    cout << "Data dikeluarkan: " << stackBarang[topStack].kode
+         << " - " << stackBarang[topStack].nama << endl;
+    topStack--;
+}
+
+void peek() {
+    if (topStack == -1) {
+        cout << "Stack kosong" << endl;
+        return;
+    }
+    cout << "Data di posisi top: " << stackBarang[topStack].kode
+         << " - " << stackBarang[topStack].nama << endl;
+}
